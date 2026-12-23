@@ -1,6 +1,7 @@
 import { AuthGuardRoot } from "@/src/features/guard";
 
-import { SideBar } from "@/src/widgets/sidebar";
+import { SideBar } from "@/src/widgets/bars";
+import MobSideBar from "@/src/widgets/bars/ui/MobSideBar";
 
 const layout = ({
   children,
@@ -11,7 +12,8 @@ const layout = ({
     <AuthGuardRoot>
       <div>
         <SideBar />
-        <main className="min-h-full ml-[400px]">{children}</main>
+        <main className="min-h-full md:ml-[400px]">{children}</main>
+        <MobSideBar />
       </div>
     </AuthGuardRoot>
   );

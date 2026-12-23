@@ -18,12 +18,12 @@ const addBtnList = [
   {
     text: "Add an existing account",
     link: "/login",
-    style: "bg-[#3b91ed] hover:bg-[#1c80ec] border-[#0382a5]",
+    style: "bg-[#3b91ed] hover:bg-[#1c80ec] border-[#0382a5] dark:bg-[#195ea7]",
   },
   {
     text: "Add a new account",
     link: "/register",
-    style: "bg-[#413bed] hover:bg-[#201cec] border-[#771bb0]",
+    style: "bg-[#413bed] hover:bg-[#201cec] border-[#771bb0] dark:bg-[#2d28ad]",
   },
 ];
 
@@ -60,7 +60,7 @@ const SwitchAccDrawer = ({
       children={
         <div className="p-2">
           <RadioGroup value={value} onValueChange={setValue}>
-            <div className="flex flex-col justify-between group-data-[swipe-axis=y]/drawer-popup:w-full group-data-expanded:min-h-[300px]  group-data-expanded:h-full h-[240px] px-3">
+            <div className=" flex flex-col justify-between group-data-[swipe-axis=y]/drawer-popup:w-full group-data-expanded:min-h-[300px]  group-data-expanded:h-full h-[240px] px-3">
               <div className="flex flex-col gap-1 w-full max-h-[300px] overflow-y-auto p-3">
                 {accountObj?.acc_s?.map((e) => {
                   return (
@@ -90,8 +90,7 @@ const SwitchAccDrawer = ({
                   );
                 })}
               </div>
-              {/* here check out for ability to add it to intercepted-route  */}
-              <div className="w-full flex justify-between sm:gap-2 px-2 bg-[#fff] border-t font-[600] text-[14px] max-sm:flex-col sticky top-10">
+              <div className="w-full flex justify-between sm:gap-2 px-2  border-t font-[600] text-[14px] max-sm:flex-col sticky top-10">
                 {addBtnList.map((e, i) => {
                   return (
                     <Link

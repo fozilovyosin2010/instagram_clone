@@ -16,7 +16,8 @@ import Link from "next/link";
 import Logo from "@/public/instagram.svg";
 
 import { ActionBtn, type IactionList } from "@/src/features/action-btn";
-const pageList = [
+import { LinkBtn } from "@/src/features/link-btn";
+export const pageList = [
   { icon: <House />, name: "Home", url: "/" },
   { icon: <Compass />, name: "Interestings", url: "/interestings" },
   { icon: <SquarePlay />, name: "Reels", url: "/reels" },
@@ -46,9 +47,9 @@ const actionList: IactionList[] = [
   },
 ];
 
-export const SideBar = async () => {
+export const SideBar = () => {
   return (
-    <aside className="fixed left-0 top-0 bottom-0 border-r h-full w-[270px] flex flex-col justify-between">
+    <aside className="fixed left-0 top-0 bottom-0 border-r h-full w-[270px] flex flex-col justify-between max-md:hidden">
       <div>
         <div className="flex items-center ml-4">
           <Image
@@ -56,22 +57,22 @@ export const SideBar = async () => {
             className="w-[50px] h-[50px]"
             alt="instagram-logo"
           />
-          <h1 className="text-[20px] font-mono pacifico font-[400]">
+          <h1 className="text-[20px] font-mono pacifico font-[400] text-[#]">
             Instagram
           </h1>
         </div>
         <hr />
-        <nav className="flex flex-col ml-4">
+        <nav className="flex flex-col ml-4 gap-1">
           {pageList.map((e, i) => {
             return (
-              <Link
-                href={e?.url as string}
+              <LinkBtn
                 key={`${e.name}-${i}`}
-                className="flex gap-3 items-center p-[10px_20px] hover:bg-blue-300 rounded-l-2xl hover:border-r-[4px] hover:border-r-blue-700 duration-400 hover:text-blue-900 inter font-[500]"
-              >
-                {e.icon}
-                <span>{e.name}</span>
-              </Link>
+                icon={e.icon}
+                text={e.name}
+                activeStyle="bg-blue-300 border-r-[4px] border-r-blue-700 duration-400 text-blue-900 dark:bg-blue-400 dark:border-r-blue-900 "
+                style="flex gap-3 items-center p-[10px_20px] inter font-[500] rounded-l-2xl hover:bg-blue-300 hover:border-r-[4px] hover:border-r-blue-700 hover:duration-400 hover:text-blue-900 dark:hover:bg-blue-400 dark:hover:border-r-blue-900"
+                link={e.url}
+              />
             );
           })}
         </nav>
