@@ -74,7 +74,6 @@ export const useAuthGuard = () => {
   }
 
   useEffect(() => {
-    console.log("mount");
     let isMount = true;
 
     async function validateAccounts(data: IaccountObj_Schema | null) {
@@ -172,8 +171,6 @@ export const useAuthGuard = () => {
     accAuth();
 
     return () => {
-      console.log("unmount");
-
       isMount = false;
     };
   }, [trigger]);

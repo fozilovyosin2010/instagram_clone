@@ -14,6 +14,9 @@ import { IswitchDrawer } from "../types/type";
 import { UserRoundPlus } from "lucide-react";
 import Link from "next/link";
 
+import UserImg from "@/public/userImg.png";
+import Image from "next/image";
+
 const addBtnList = [
   {
     text: "Add an existing account",
@@ -42,6 +45,11 @@ const SwitchAccDrawer = ({
     }
   }, [accountObj]);
 
+  function handleClick(sid: string) {
+    onSwitchAcc(sid);
+    setValue(`item-${sid}`);
+  }
+
   return (
     <DrawerSnapPoints
       direction="down"
@@ -64,18 +72,19 @@ const SwitchAccDrawer = ({
               <div className="flex flex-col gap-1 w-full max-h-[300px] overflow-y-auto p-3">
                 {accountObj?.acc_s?.map((e) => {
                   return (
-                    <button
-                      onClick={() => onSwitchAcc(e.sid)}
-                      disabled={e.sid === accountObj.currentId}
-                      key={e.sid}
-                    >
+                    <button onClick={() => handleClick(e.sid)} key={e.sid}>
                       <Label
-                        className="flex justify-between items-center gap-3 border rounded-[20px] p-[5px_10px] hover:bg-[#f6f6f6]"
+                        className="flex justify-between items-center gap-3 border rounded-[20px] p-[5px_10px] hover:bg-[#f6f6f6] dark:hover:bg-[#303030]"
                         htmlFor={e.sid}
                       >
                         <div className="flex gap-3 items-center inter w-full">
-                          <img
-                            src={`${process.env.NEXT_PUBLIC_API}/images/${e.profileImg}`}
+                          <Image
+                            alt="profile-image"
+                            src={
+                              e.profileImg
+                                ? `${process.env.NEXT_PUBLIC_API}/images/${e.profileImg}`
+                                : UserImg
+                            }
                             className="block1 border w-[50px] h-[50px] rounded-[50px]"
                           />
                           <div className="block2 flex flex-col gap-1 py-2">

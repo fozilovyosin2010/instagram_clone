@@ -9,10 +9,10 @@ const MobSideBar = () => {
           return (
             <LinkBtn
               key={e.name}
-              activeStyle="bg-gray-400 dark:bg-gray-300"
+              activeStyle="bg-gray-400 dark:bg-[#6d6d6d] dark:text-[#fff]"
               icon={e.icon}
               link={e.url}
-              style="bg-gray-200 p-[5px_10px] rounded-xl dark:bg-[#fff] dark:text-black"
+              style="p-[5px_10px] rounded-xl"
               text={""}
             />
           );

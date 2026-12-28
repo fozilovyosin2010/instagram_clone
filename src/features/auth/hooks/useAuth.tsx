@@ -99,7 +99,6 @@ const useAuth = (formType: "login" | "register") => {
             }
             obj.currentId = sid;
           } else {
-            console.log(parsedObj.error);
             localStorage.removeItem(storageKey);
           }
         } catch (error) {

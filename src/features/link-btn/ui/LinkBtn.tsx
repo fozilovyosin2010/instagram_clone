@@ -15,7 +15,8 @@ export const LinkBtn = ({ link, text, style, activeStyle, icon }: ILinkBtn) => {
 
   return (
     <Link className={`${router === link && activeStyle} ${style}`} href={link}>
-      {icon}
+      <i>{icon}</i>
+
       <span>{text}</span>
     </Link>
   );

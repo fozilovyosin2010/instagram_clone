@@ -24,8 +24,6 @@ export function ActionBtn({ list }: { list: IactionList[] }) {
     if (id === 56) LogOut();
     // for switch acc to get fresh and valid accs
     if (id === 34) resetFunc();
-
-    console.log(text, id);
   }
 
   return (
